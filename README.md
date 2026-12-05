@@ -266,7 +266,7 @@ The Delay Analysis page focuses on outstanding work orders and delivery ageing.
 To highlight the outstanding work-order backlog, identify ageing patterns, and support the prioritisation of delayed work orders requiring management attention.
 
 ### 8.4 Pending Sites Drillthrough
-
+![Drillthrough Page](./Screenshots/Drillthrough_Delay%20Analysis.png)
 - Detailed breakdown of pending sites by ageing category.
 - Drillthrough capability for investigating outstanding site records.
 - Filters for Project Manager, Date, Region, Vendor, and Project Type.
