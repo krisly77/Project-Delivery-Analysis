@@ -79,6 +79,7 @@ Validation focused on:
 The resulting dataset was used as the foundation for the DAX analysis and Power BI dashboard development.
 
 ## 5. Data Modelling
+![Data Model](./Screenshots/Data%20Model_Table%20Relationships.png)
 
 The data model was developed in Power BI to support the analysis of project delivery performance across different regions, vendors, project types, and reporting periods.
 
