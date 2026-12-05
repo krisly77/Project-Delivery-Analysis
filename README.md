@@ -377,7 +377,7 @@ The repository contains the following project resources:
 | Resource | Description |
 |---|---|
 | [Power BI Dashboard](./Dashboard/Project%20Delivery%20Dashboard.pbix) | Interactive Power BI report |
-| [Project Dataset](./Data/0%20Project%20Delivery%20Tracker.xlsx) | Dataset used for the analysis |
+| [Project Dataset](./Dataset/0%20Project%20Delivery%20Tracker.xlsx) | Dataset used for the analysis |
 | [Dashboard Screenshots](./Screenshots/) | Visual previews of the dashboard |
 | [DAX Measures](./DAX%20Measures/Dax%20Measures.csv) | DAX calculations used in the analysis |
 
