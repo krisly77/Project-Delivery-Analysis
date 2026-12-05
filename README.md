@@ -184,6 +184,7 @@ The resulting insights were translated into recommendations focused on regional 
 The analytical outputs were incorporated into an interactive Power BI dashboard to support performance monitoring and management decision-making.
 
 ## 7. Major KPI Definitions and DAX Measures
+[DAX Measures](./DAX%20Measures/DAX%20Measures.csv)
 
 ### 7.1 Project Delivery Performance
 
@@ -369,7 +370,18 @@ Overall, the solution provides a structured approach to monitoring project deliv
 1. **Vendor Performance Assessment:** Completion and on-time delivery rates provide useful performance indicators but may not fully reflect differences in vendor workload, project complexity, or operational constraints.
 2. **Management Validation:** Identified performance gaps and proposed interventions may require further operational investigation before implementation.
 
-## 13. Author
+## 13. Project Repository
+
+The repository contains the following project resources:
+
+| Resource | Description |
+|---|---|
+| [Power BI Dashboard](./Dashboard/Project%20Delivery%20Dashbooard.pbix) | Interactive Power BI report |
+| [Project Dataset](./Data/0%20Project%20Delivery%20Tracker.xlsx) | Dataset used for the analysis |
+| [Dashboard Screenshots](./Screenshots/) | Visual previews of the dashboard |
+| [DAX Measures](./DAX%20Measures/DAX%20Measures.csv) | DAX calculations used in the analysis |
+
+## 14. Author
 
 **Crystal Ezeiru**
 
