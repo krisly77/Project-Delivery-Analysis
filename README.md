@@ -52,7 +52,7 @@ The review focused on:
 - Assessing the consistency of region, vendor, and project-type classifications.
 
 ### 4.2 Data Cleaning and Transformation
-![Power Query Window](Screenshots/Power Query_Data Transformation.png)
+
 The dataset was prepared for analysis through the following operations, where applicable:
 
 | Transformation | Purpose |
