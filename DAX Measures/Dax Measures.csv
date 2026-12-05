@@ -1,0 +1,247 @@
+Name,DAX_Code
+Total Scope,"
+ [Completed Sites] + [In Progress] + [At Risk] + [On Hold]"
+In Progress,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status]=""In Progress"", 
+    REMOVEFILTERS(DimDate[Date])
+)"
+At Risk,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status]=""At Risk"", 
+    REMOVEFILTERS(DimDate[Date])
+)"
+On Hold,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status]=""On Hold"", 
+    REMOVEFILTERS(DimDate[Date])
+)"
+Rejected,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status]=""Rejected"", 
+    REMOVEFILTERS(DimDate[Date])
+)"
+Avg Ageing,"
+AVERAGE(
+    FactProjects[Ageing]
+    )"
+Planned Sites,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Plan Date] <= TODAY(), 
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Plan Date]
+        )
+)"
+Completed Sites,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status]=""Completed"", 
+    FactProjects[Status Date] <= TODAY(), 
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Status Date]
+    )
+)"
+Project Completion Rate,"
+DIVIDE(
+    [Completed Sites], 
+    [Total Scope]
+)"
+Approved Budget,"
+TOTALYTD(
+    SUM(FactProjects[Budget]), 
+    FactProjects[Plan Date], 
+    USERELATIONSHIP(DimDate[Date], FactProjects[Plan Date])
+)"
+Utilized Budget,"
+CALCULATE(
+    SUM(FactProjects[Budget]), 
+    FactProjects[Status]=""Completed"", 
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Plan Date]
+    )
+)"
+Unutilized Budget,[Approved Budget]-[Utilized Budget]
+Budget Utilization,"
+DIVIDE(
+    [Utilized Budget],
+    [Approved Budget]
+)"
+KPI Month Actual,"
+ CALCULATE(
+    COUNTROWS(FactProjects),
+    KEEPFILTERS(DATESBETWEEN(
+        DimDate[Date],
+        EOMONTH(MAX(DimDate[Date]), -1) + 1,
+        EOMONTH(MAX(DimDate[Date]), 0)
+    )), FactProjects[Status] = ""Completed"",
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Status Date]
+ ))
+ "
+KPI Month Plan,"
+ CALCULATE(
+    COUNTROWS(FactProjects),
+    KEEPFILTERS(DATESBETWEEN(
+        DimDate[Date],
+        EOMONTH(MAX(DimDate[Date]), -1) + 1,
+        EOMONTH(MAX(DimDate[Date]), 0)
+    )),
+    USERELATIONSHIP(
+        DimDate[Date],
+        FactProjects[Plan Date]
+    )
+)
+"
+Completed Planned Sites,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    month(FactProjects[Plan Date]) = MONTH(FactProjects[Status Date]), 
+    FactProjects[Status] =""Completed"",
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Plan Date])
+)"
+Completed Not Planned Sites,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    month(FactProjects[Plan Date]) <> MONTH(FactProjects[Status Date]), 
+    FactProjects[Status] =""Completed"",
+    USERELATIONSHIP(
+        DimDate[Date], FactProjects[Plan Date])
+)"
+WO Completed Sites,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    year(FactProjects[WO Date]) = year(FactProjects[Status Date]), 
+    FactProjects[Status] =""Completed""
+)"
+Issue Sites,"CALCULATE(COUNTROWS(FactProjects), FactProjects[Issue Reason] <> """", REMOVEFILTERS(DimDate[Date]))"
+Pending Sites,[At Risk] + [On Hold] +[In Progress]
+Avg Delay,"
+CALCULATE(AVERAGE(
+    FactProjects[Delay]),
+    USERELATIONSHIP(DimDate[Date], FactProjects[Status Date])
+    )"
+Monthly Completion Rate,"DIVIDE([Completed Planned Sites], [Planned Sites], 0)"
+No of Ontime Delivery,"
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status Date] <= FactProjects[Plan Date],
+    FactProjects[Status] = ""Completed"",
+    USERELATIONSHIP(DimDate[Date], FactProjects[Plan Date])
+)"
+% Ontime Delivery,"DIVIDE([No of Ontime Delivery],[Completed Sites])"
+% Delayed Delivery,"
+DIVIDE(([Completed Sites]- [No of Ontime Delivery]), [Completed Sites])"
+Count Of Sites,COUNT(FactProjects[Project ID])
+SLA | 50 Days,"
+
+VAR KPI_Ageing = 60
+
+VAR Ageing_Perc = 
+DIVIDE([Avg Ageing]-KPI_Ageing, KPI_Ageing)
+
+var format_ =
+SWITCH(
+    true(), 
+    Ageing_Perc > 0,UNICHAR(11167) & "" "" & FORMAT(Ageing_Perc, ""0.0%""),
+    Ageing_Perc < 0,UNICHAR(11165) & "" "" & FORMAT(Ageing_Perc * -1, ""0.0%""),
+    FORMAT(Ageing_Perc, ""0.0%"")
+)
+RETURN
+format_
+"
+CF SLA | 50 Days,"
+
+VAR KPI_Ageing = 60
+
+VAR Ageing_Perc = 
+DIVIDE([Avg Ageing] - KPI_Ageing , KPI_Ageing)
+
+var format_ =
+SWITCH(
+    true(), 
+    Ageing_Perc > 0, ""Red"",
+    Ageing_Perc < 0,""Green"",
+    ""Grey""
+)
+RETURN
+format_"
+SLA|14 Days,"
+var kpi_delay = 14
+
+var perc_ = 
+DIVIDE(
+    [Avg Delay]-kpi_delay , 
+    kpi_delay
+    )
+
+var format_ =
+SWITCH(
+    TRUE(), 
+    perc_ > 0, UNICHAR(11167) & "" "" & FORMAT(perc_, ""0.0%""),
+    perc_ < 0, UNICHAR(11165) & "" "" & FORMAT(perc_ * -1, ""0.0%""),
+    FORMAT(perc_, ""0.0%"")
+)
+
+RETURN
+format_"
+Monthly Delivery,[Completed Sites]-[Planned Sites]
+CF SLA | 14 Days,"
+
+VAR KPI_Delay = 14
+
+VAR Ageing_Perc = 
+DIVIDE( [Avg Delay] - KPI_Delay , KPI_Delay)
+
+var format_ =
+SWITCH(
+    true(), 
+    Ageing_Perc > 0, ""Red"",
+    Ageing_Perc < 0,""Green"",
+    ""Grey""
+)
+RETURN
+format_"
+CF Avg Delay,"
+
+IF([Avg Delay] > 14, ""red"", ""green"")"
+CF Ontime Delivery,"
+
+if([% Ontime Delivery] < AVERAGEX(FactProjects, [% Ontime Delivery]), ""red"", ""navy blue"")"
+Planned Completion Rate,"DIVIDE([Completed Sites], [Planned Sites])"
+Performance Score,([% Ontime Delivery] + [Planned Completion Rate])/2
+% Sites Above 60 Days,"
+
+Var Above_60 =
+CALCULATE(
+    COUNTROWS(FactProjects), 
+    FactProjects[Status] <> ""Completed"" && FactProjects[Status] <> ""Rejected"", 
+    FactProjects[Ageing Category] IN {""61 - 90"", ""91 - 120"", ""120+""}
+    )
+
+Var Perc_Above_60 = 
+DIVIDE(
+    Above_60, 
+    [Pending Sites]
+    )
+
+Var Format_ =
+FORMAT(Perc_Above_60, ""0.0%"")
+
+Var Insight =
+Format_ & "" of the pending site have an ageing above 60 days""
+
+RETURN
+Insight
+"
+SLA 60 Days,"""SLA 60 Days"""
+SLA 14 Days,"""SLA 14 Days"""
+PST,"""Performance Score - "" & UNICHAR(128994) & "" > 80 and"" & UNICHAR(128308) & "" < 80"""
+Avg Delay Title,"""Average Delay - "" & UNICHAR(128994) & "" < 14 and"" & UNICHAR(128308) & "" > 14"""
+Outstanding Sites,[Planned Sites] - [Completed Sites]
+WO Completion Rate,"DIVIDE([Completed Sites], [Total Scope])"
