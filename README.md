@@ -184,7 +184,7 @@ The resulting insights were translated into recommendations focused on regional 
 The analytical outputs were incorporated into an interactive Power BI dashboard to support performance monitoring and management decision-making.
 
 ## 7. Major KPI Definitions and DAX Measures
-[DAX Measures](./DAX%20Measures/DAX%20Measures.csv)
+[DAX Measures](./DAX%20Measures/Dax%20Measures.csv)
 
 ### 7.1 Project Delivery Performance
 
