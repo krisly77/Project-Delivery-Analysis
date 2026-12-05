@@ -215,6 +215,7 @@ The analytical outputs were incorporated into an interactive Power BI dashboard 
 The dashboard consists of three main analytical pages and a dedicated pending-sites drillthrough page.
 
 ### 8.1 Executive Summary
+![Executive Overview](./Screenshots/Executive%20Overview.png)
 
 The Executive Summary provides a high-level overview of project delivery performance.
 
@@ -231,7 +232,7 @@ The Executive Summary provides a high-level overview of project delivery perform
 To provide management with an overview of delivery performance, highlight gaps between planned and actual execution, and support quick assessment of overall project progress.
 
 ### 8.2 Performance Analysis
-
+![Performance Analysis](./Screenshots/Perfromance%20Analysis.png)
 The Performance Analysis page provides a comparative assessment of delivery performance across regions, project types, and vendors.
 
 **Key Visualisations and Metrics**
@@ -247,6 +248,7 @@ The Performance Analysis page provides a comparative assessment of delivery perf
 To identify underperforming regions, project categories, and vendors, while providing visibility into differences in completion and delivery timeliness.
 
 ### 8.3 Delay Analysis
+![Delay Analysis](./Screenshots/Delay%20Analysis.png)
 
 The Delay Analysis page focuses on outstanding work orders and delivery ageing.
 
